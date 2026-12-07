@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고전게임 라이브러리</title>
+<style>
+:root{color-scheme:dark;--paper:#12171d;--panel:#1b232c;--line:#354352;--ink:#f0f4f7;--sub:#b9c6d1;--mint:#a9edcc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:1140px;margin:auto;padding:0 22px}header{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+header strong{font-size:1.05rem}a{color:var(--mint)}main{padding-top:40px;padding-bottom:32px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;letter-spacing:-.06em}
+p{color:var(--sub)}.intro{margin:12px 0 25px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),360px));gap:14px}
+article{border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+article .body{display:grid;gap:10px;padding:18px;align-content:start}article h2{font-size:1.14rem;line-height:1.35}
+.cover{width:100%;display:block;height:137px;object-fit:cover;object-position:center 18%;background:#080a0d}
+button{justify-self:start;background:var(--mint);color:#12231d;border:1px solid transparent;border-radius:7px;font:700 1rem system-ui;padding:10px 14px;cursor:pointer}
+button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.08)}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+#feedback{min-height:24px;margin:12px 0 0;color:#ffd0a4}#player{margin-top:18px}#player[hidden]{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0}.bar h2{font-size:1.08rem}.bar div{display:flex;gap:7px;flex-wrap:wrap}
+#screen{width:100%;height:clamp(280px,65vh,680px);border:1px solid var(--line);border-top:0;background:#000;overflow:hidden}
+#screen iframe{width:100%;height:100%;border:0;display:block}#screen:fullscreen{width:100%;height:100%;border:0}
+#keys,#love-keys{margin-top:8px}kbd{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+@media(max-width:770px){main{padding-top:25px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.cover{height:110px}}
+</style>
+</head>
+<body>
+<header><strong>고전게임 라이브러리</strong></header>
+<main>
+<h1>브라우저에서 고전게임 플레이</h1>
+<p class="intro">라이브러리에서 게임을 선택해 바로 플레이하세요.</p>
+<section class="grid" aria-label="게임 라이브러리">
+<article class="feature"><div class="body"><h2>드래곤볼 Z RPG</h2><p>RPG Maker VX · 속도 개선판</p><button id="featured" disabled>실행 준비 중</button></div></article>
+<article id="love-card"><div class="body"><h2>러브: 금지된 사랑</h2><p>한글 Windows 95 · DOSBox-X</p><button id="love" disabled>실행 준비 중</button></div></article>
+</section>
+<p id="feedback" role="status"></p>
+<section id="player" hidden aria-label="게임 플레이">
+<div class="bar"><h2 id="current"></h2><div><button id="turbo" class="secondary" disabled aria-pressed="false">터보 준비 중</button><button id="release-mouse" class="secondary" hidden>마우스 놓기</button><button id="fullscreen" class="secondary">전체 화면</button><button id="close" class="secondary">게임 닫기</button></div></div>
+<div id="screen"></div>
+<p id="keys">게임 화면을 클릭해 입력을 활성화하세요. 쯔꾸르 게임은 <kbd>방향키</kbd> <kbd>Z</kbd> 결정 <kbd>X</kbd> 취소를 사용합니다.</p>
+<p id="love-keys" hidden>Windows 95가 부팅되면 게임이 자동으로 시작됩니다. 포인터가 갇히면 <kbd>Esc</kbd> 또는 <strong>마우스 놓기</strong>를 사용하세요.</p>
+</section>
+<script src="games.js"></script>
+<script src="library.js"></script>
+</main>
+</body></html>

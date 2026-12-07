@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>러브: 금지된 사랑 · DOSBox-X 테스트</title>
+<link rel="stylesheet" href="runtime/js-dos.css">
+<style>
+html,body{height:100%;margin:0;background:#101319;color:white}
+body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;font:14px system-ui}
+#status{margin:0}
+#toolbar button{color:inherit;background:#252d36;border:1px solid #516070;border-radius:4px;padding:4px 8px}
+#toolbar button:disabled{opacity:.55}
+#state-status{color:#bfd0df}
+</style>
+<div id="toolbar">
+<p id="status" role="status">DOSBox-X 로딩 중</p>
+<button id="save-state" type="button" hidden disabled>상태 저장</button>
+<button id="load-state" type="button" hidden disabled>상태 불러오기</button>
+<span id="state-status" role="status"></span>
+</div>
+<div id="dos"></div>
+<script src="runtime/js-dos.js"></script>
+<script src="dosbox-x.js?v=9"></script>
+</html>
+

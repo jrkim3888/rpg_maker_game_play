@@ -1,0 +1,10 @@
+*.wasm
+*.img
+*.iso
+*.qcow2
+*.jsdos
+*.sav
+*.rvdata
+*.rvdata2
+*.rgss2a
+docs/games/
